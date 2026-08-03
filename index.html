@@ -86,7 +86,7 @@
             <a class="nav-link" href="#projects">Projects</a>
           </li>
           <li class="nav-item ms-lg-3">
-            <a class="btn btn-cv" href="Ravi Rajpoot.pdf" download>
+            <a class="btn btn-cv" href="assets/Ravi Rajpoot.pdf" download>
               <i class="bi bi-download"></i>
               <span>Download CV</span>
             </a>
@@ -174,7 +174,7 @@
           <div class="hero-image-container">
             <div class="hero-image-glow"></div>
             <div class="hero-image-frame">
-              <img src="assets/img/ProfessoinalRavi.jpeg" alt="Ravi Rajpoot - Full Stack Developer" class="hero-image">
+              <img src="assets/img/ProfessoinalRavi.png" alt="Ravi Rajpoot - Full Stack Developer" class="hero-image">
             </div>
           </div>
 
@@ -985,76 +985,87 @@
   // ====================
   
   const calculateExperience = () => {
-    const startDate = new Date('2024-02-05');
+    const currentJobStartDate = new Date('2024-02-05');
+    const internshipMonths = 6;
     const currentDate = new Date();
-    
-    // Calculate total months
-    let months = (currentDate.getFullYear() - startDate.getFullYear()) * 12;
-    months -= startDate.getMonth();
-    months += currentDate.getMonth();
-    
-    // Adjust for day of month
-    if (currentDate.getDate() < startDate.getDate()) {
-      months--;
-    }
-    
-    const years = Math.floor(months / 12);
-    const remainingMonths = months % 12;
-    
-    // Format experience text for stats
-    let experienceYearsText = '';
-    if (years >= 1) {
-      experienceYearsText = `${years}+`;
-    } else {
-      experienceYearsText = `${months}m`;
-    }
-    
-    // Format detailed duration text
-    let durationText = '';
-    if (years > 0 && remainingMonths > 0) {
-      durationText = `${years} yr ${remainingMonths} mo`;
-    } else if (years > 0) {
-      durationText = `${years} year${years > 1 ? 's' : ''}`;
-    } else if (months > 0) {
-      durationText = `${months} month${months > 1 ? 's' : ''}`;
-    }
-    
-    // Format description text
-    let descriptionText = '';
-    if (years >= 1) {
-      descriptionText = `${years}+ year${years > 1 ? 's' : ''}`;
-    } else {
-      descriptionText = `${months} months`;
-    }
-    
+
+    const calculateMonths = (startDate, endDate) => {
+      let months = (endDate.getFullYear() - startDate.getFullYear()) * 12;
+      months -= startDate.getMonth();
+      months += endDate.getMonth();
+
+      if (endDate.getDate() < startDate.getDate()) {
+        months--;
+      }
+
+      return months;
+    };
+
+    const formatDuration = (months) => {
+      const years = Math.floor(months / 12);
+      const remainingMonths = months % 12;
+
+      let durationText = '';
+      if (years > 0 && remainingMonths > 0) {
+        durationText = `${years} yr ${remainingMonths} mo`;
+      } else if (years > 0) {
+        durationText = `${years} year${years > 1 ? 's' : ''}`;
+      } else if (months > 0) {
+        durationText = `${months} month${months > 1 ? 's' : ''}`;
+      }
+
+      let yearsText = '';
+      if (years >= 1) {
+        yearsText = `${years}+`;
+      } else {
+        yearsText = `${months}m`;
+      }
+
+      let descriptionText = '';
+      if (years >= 1) {
+        descriptionText = `${years}+ year${years > 1 ? 's' : ''}`;
+      } else {
+        descriptionText = `${months} months`;
+      }
+
+      return { years, remainingMonths, durationText, yearsText, descriptionText };
+    };
+
+    const currentJobMonths = calculateMonths(currentJobStartDate, currentDate);
+    const totalMonths = currentJobMonths + internshipMonths;
+
+    const totalExperience = formatDuration(totalMonths);
+    const currentJobExperience = formatDuration(currentJobMonths);
+
     // Update hero stats
     const experienceYears = select('.experience-years');
     if (experienceYears) {
-      experienceYears.innerHTML = `<span class="gradient-text">${experienceYearsText}</span>`;
+      experienceYears.innerHTML = `<span class="gradient-text">${totalExperience.yearsText}</span>`;
     }
-    
+
     // Update about section badge
     const experienceYearsNumber = select('.experience-years-number');
     if (experienceYearsNumber) {
-      experienceYearsNumber.textContent = experienceYearsText;
+      experienceYearsNumber.textContent = totalExperience.yearsText;
     }
-    
+
     // Update hero description
     const experienceDuration = select('.experience-duration');
     if (experienceDuration) {
-      experienceDuration.textContent = descriptionText;
+      experienceDuration.textContent = totalExperience.descriptionText;
     }
-    
+
     // Update timeline current job duration
     const currentJobDuration = select('#current-job-duration');
     if (currentJobDuration) {
       currentJobDuration.innerHTML = `
         <i class="bi bi-calendar3"></i>
-        Feb 2024 - Present <span style="color: var(--primary-light); font-weight: 600;">(${durationText})</span>
+        Feb 2024 - July 2026 <span style="color: var(--primary-light); font-weight: 600;">(2 yr 6 mo)</span>
       `;
     }
-    
-    console.log(`✅ Experience: ${durationText} (${months} total months)`);
+
+    // console.log(`✅ Total experience: ${totalExperience.durationText} (${totalMonths} total months)`);
+    // console.log(`✅ Current job duration: ${currentJobExperience.durationText} (${currentJobMonths} total months)`);
   };
 
   // ====================
